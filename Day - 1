@@ -91,3 +91,46 @@ class Solution {
         return false;
     }
 }
+
+Question - 3
+LeetCode 189
+Rotate Array
+
+Brute Force
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k = k % n;
+
+        for (int i = 0; i < k; i++) {          // repeat k times
+            int last = nums[n - 1];            // 1. save the last element
+            for (int j = n - 1; j > 0; j--) {  // 2. shift right, going backwards
+                nums[j] = nums[j - 1];
+            }
+            nums[0] = last;                    // 3. put it at the front
+        }
+    }
+}
+
+
+Optimal Approach
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n = nums.length;
+        k = k % n;               // handles k > n
+        reverse(nums, 0, n - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, n - 1);
+    }
+
+    private void reverse(int[] nums, int l, int r) {
+        while (l < r) {
+            int temp = nums[l];
+            nums[l] = nums[r];
+            nums[r] = temp;
+            l++;
+            r--;
+        }
+    }
+}
