@@ -38,3 +38,37 @@ class Solution {
         
     }
 }
+
+
+Question - 2
+LeetCode 169
+Majority Element
+
+Brute Force
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
+        for(int i = 0; i < nums.length; i++){
+            sum = sum + nums[i];
+
+            if(sum > maxSum){
+                maxSum = sum;
+            }
+            if(sum < 0){
+                sum = 0;
+            }
+        }
+        return maxSum;
+        
+    }
+}
+
+Optimal Approach
+class Solution {
+    public int majorityElement(int[] nums) {
+        Arrays.sort(nums);
+        return nums[nums.length/2];
+        
+    }
+}
