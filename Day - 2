@@ -140,3 +140,55 @@ class Solution {
     }
 }
 
+
+Question - 4
+LeetCode 42
+Trapping Rain Water
+Brute Force
+class Solution {
+    public int trap(int[] height) {
+        int h = height.length;
+        int totalwater = 0;
+        for(int i =0; i<h;i++){
+            int leftmax= 0;
+            int rightmax=0;
+            for(int j = 0;j<=i;j++){
+                leftmax = Math.max(leftmax, height[j]);
+            }
+            for(int j = i;j<h;j++){
+                rightmax = Math.max(rightmax, height[j]);
+            }
+            totalwater+=Math.min(leftmax, rightmax) - height[i];
+        }
+
+        return totalwater;
+        
+    }
+}
+
+Optimal Approach
+class Solution {
+    public int trap(int[] height) {
+        int left = 0;
+        int h = height.length;
+        int right = h-1;
+        int leftmax = 0;
+        int rightmax = 0;
+        int totalwater = 0;
+        while(left < right){
+            if(height[left]<height[right]){
+                leftmax = Math.max(leftmax, height[left]);
+                totalwater += leftmax - height[left];
+                left++;
+            }
+            else{
+                rightmax = Math.max(rightmax, height[right]);
+                totalwater += rightmax - height[right];
+                right--;
+            }
+        }
+
+        return totalwater;
+        
+    }
+}
