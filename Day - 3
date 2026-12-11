@@ -1,0 +1,37 @@
+Question - 1
+LeetCode 796
+Rotate String
+
+Brute Force
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length()!=goal.length()){
+            return false;
+        }
+        char[] arr = s.toCharArray();
+        int n = arr.length;
+        for(int i=0;i<n;i++){
+            char[] arr1 = arr.clone();
+            i=i%n;
+            reverse(arr1, 0, n - 1);
+            reverse(arr1, 0, i - 1);
+            reverse(arr1, i, n - 1);
+
+            String str = new String(arr1);
+            if(goal.equals(str)){
+                return true;
+            }
+        }
+        return false;
+        
+    }
+    private void reverse(char[] arr, int l, int r) {
+        while (l < r) {
+            char temp = arr[l];
+            arr[l] = arr[r];
+            arr[r] = temp;
+            l++;
+            r--;
+        }
+    }
+}
