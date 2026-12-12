@@ -162,3 +162,26 @@ class Solution {
         return ans;
     }
 }
+
+Remove Duplicate Elements
+
+class Solution {
+    public String removeDuplicates(String s) {
+        char[] stack = new char[s.length()];
+        int top = -1; // -1 indicates an empty stack
+
+        for (char c : s.toCharArray()) {
+            // If stack isn't empty and the top character matches c, pop it
+            if (top != -1 && stack[top] == c) {
+                top--;
+            } else {
+                // Otherwise, push c onto the stack
+                stack[++top] = c;
+            }
+        }
+
+        // Build the result string from index 0 up to 'top' (length = top + 1)
+        return new String(stack, 0, top + 1);
+    }
+}
+
