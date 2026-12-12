@@ -79,3 +79,61 @@ public class Solution {
     }
 }
 
+
+Quesion -4 
+Valid Parantheses
+
+import java.util.Stack;
+
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> stack = new Stack<>();
+
+        for (char c : s.toCharArray()) {
+            if (c == '(') {
+                stack.push(')');
+            } else if (c == '{') {
+                stack.push('}');
+            } else if (c == '[') {
+                stack.push(']');
+            } else if (stack.isEmpty() || stack.pop() != c) {
+                return false;
+            }
+        }
+
+        return stack.isEmpty();
+    }
+}
+
+
+Question - 5
+Remove Duplicate Elements
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        // 1. Dummy node stays anchored before head
+        ListNode dummy = new ListNode(0, head);
+        ListNode prev = dummy; // Tracks the last confirmed unique node
+        ListNode curr = head;  // Scans ahead to check for duplicates
+
+        while (curr != null) {
+            // 2. Check if curr is the start of a duplicate sequence
+            if (curr.next != null && curr.val == curr.next.val) {
+                // Skip all nodes with this duplicate value
+                while (curr.next != null && curr.val == curr.next.val) {
+                    curr = curr.next;
+                }
+                // Connect prev directly to the node AFTER the duplicates
+                prev.next = curr.next;
+            } else {
+                // No duplicate found: curr is unique, so advance prev
+                prev = prev.next;
+            }
+            // Move curr forward for the next iteration
+            curr = curr.next;
+        }
+
+        return dummy.next;
+    }
+}
+
