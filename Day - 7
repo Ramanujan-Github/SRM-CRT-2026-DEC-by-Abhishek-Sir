@@ -18,3 +18,30 @@ class Solution {
         }
     }
 }
+
+Question - 2
+Subsets II
+LeetCode 91
+
+class Solution {
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> mainlist = new ArrayList<>();
+        List<Integer> sublist = new ArrayList<>();
+        Arrays.sort(nums);
+        backtrack(nums, mainlist, 0, sublist);
+        return mainlist;
+        
+    }
+    private void backtrack(int[] nums, List<List<Integer>> mainlist, int index, List<Integer> sublist){
+        mainlist.add(new ArrayList<>(sublist));
+        for(int i = index; i < nums.length; i++){
+            if(i > index && nums[i] == nums[i-1]){
+                continue;
+            }
+            sublist.add(nums[i]);
+            backtrack(nums, mainlist, i+1, sublist);
+            sublist.remove(sublist.size() - 1);
+        }
+    }
+}
+
