@@ -100,3 +100,36 @@ class Solution {
         }
     }
 }
+
+
+Question - 5
+LeetCode 40
+Combindation Sum II
+
+class Solution {
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        List<Integer> comb = new ArrayList<>();
+        Arrays.sort(candidates);
+        targetsum(candidates, ans, comb, 0, target, 0);
+        return ans;
+
+    }
+    private void targetsum(int[] candidates, List<List<Integer>> ans, List<Integer> comb, int index, int target, int sum){
+        if(sum == target){
+            ans.add(new ArrayList<>(comb));
+            return;
+        }
+        if(sum > target){
+            return;
+        }
+        for(int i = index; i < candidates.length; i++){
+            if(i > index && candidates[i] == candidates[i-1]){
+                continue;
+            }
+            comb.add(candidates[i]);
+            targetsum(candidates, ans, comb, i+1, target, sum+candidates[i]);
+            comb.remove(comb.size() -1);
+        }
+    }
+}
