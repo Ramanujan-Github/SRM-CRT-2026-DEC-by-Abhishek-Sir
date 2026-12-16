@@ -133,3 +133,40 @@ class Solution {
         }
     }
 }
+
+Question - 6
+Palindrome Partitioning
+LeetCode 131
+
+class Solution {
+    public List<List<String>> partition(String s) {
+        List<List<String>> ans = new ArrayList<>();
+        List<String> sublist = new ArrayList<>();
+        backtrack(s, ans, sublist, 0);
+        return ans;
+    }
+    private void backtrack(String s, List<List<String>> ans, List<String> sublist, int index){
+        if(index == s.length()){
+            ans.add(new ArrayList<>(sublist));
+            return;
+        }
+        for(int i = index; i < s.length(); i++){
+            if(!isPalindrome(s, index, i)){
+                continue;
+            }
+            sublist.add(s.substring(index, i + 1));
+            backtrack(s, ans, sublist, i + 1);
+            sublist.remove(sublist.size() - 1 );
+        }
+    }
+    private boolean isPalindrome(String s, int left, int right){
+        while(left < right){
+            if(s.charAt(left) != s.charAt(right)){
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
